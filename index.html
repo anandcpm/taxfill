@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TaxFill — Monthly tax preparation</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="#top">
+          <span class="logo"><i></i></span>
+          TaxFill
+        </a>
+        <div class="navlinks">
+          <a href="#prepare" class="active">Prepare Return</a>
+          <a href="#references">References</a>
+        </div>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Monthly tax preparation</div>
+          <h1>
+            Enter once.
+            <br />
+            Prepare both returns.
+          </h1>
+          <p>
+            Turn four monthly sales figures into your North Carolina Sales &amp; Use Tax and Wake
+            County Food &amp; Beverage Tax summaries.
+          </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="hill two"></div>
+          <div class="hill"></div>
+          <div class="paper">
+            <small>NC · E-500</small>
+            <div class="line"></div>
+            <div class="line short"></div>
+            <div class="line"></div>
+            <div class="stamp">✓</div>
+          </div>
+          <div class="paper second">
+            <small>WAKE COUNTY</small>
+            <div class="line"></div>
+            <div class="line short"></div>
+            <div class="line"></div>
+            <div class="stamp">✓</div>
+          </div>
+        </div>
+      </section>
+      <section class="workspace" id="prepare">
+        <div class="card pad entry">
+          <h2 class="heading" style="margin-bottom: 20px">
+            Enter your monthly sales and taxes collected
+          </h2>
+          <div class="fields">
+            <div class="field full">
+              <label for="entity">Business</label>
+              <div class="control">
+                <input id="entity" type="text" value="ACME Inc" placeholder="Enter business name" />
+              </div>
+            </div>
+            <div class="field full">
+              <label for="period">Reporting period</label>
+              <div class="control"><input id="period" type="month" value="2026-12" /></div>
+            </div>
+          </div>
+          <div class="rule"></div>
+          <div class="fields">
+            <div class="field full">
+              <label for="sales">Net Sales</label>
+              <div class="control">
+                <span>$</span>
+                <input id="sales" type="number" min="0" step=".01" value="30000.00" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="t1">Tax 1</label>
+              <div class="control">
+                <span>$</span>
+                <input id="t1" type="number" min="0" step=".01" value="450.00" />
+              </div>
+              <p class="field-note">NC Combined Sales Tax Rate 7.25%</p>
+            </div>
+            <div class="field">
+              <label for="t2">Tax 2</label>
+              <div class="control">
+                <span>$</span>
+                <input id="t2" type="number" min="0" step=".01" value="400.00" />
+              </div>
+              <p class="field-note">NC Food Rate 2%</p>
+            </div>
+            <div class="field full">
+              <label for="t3">Tax 3</label>
+              <div class="control">
+                <span>$</span>
+                <input id="t3" type="number" min="0" step=".01" value="10.00" />
+              </div>
+              <p class="field-note">Wake Food Rate 1%</p>
+            </div>
+          </div>
+          <div class="warn" id="warn" role="status"></div>
+          <div class="actions">
+            <span class="field-note">Illustrative starting values</span>
+            <button class="btn" id="reset">Reset example</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="summary-head">
+            <div>
+              <h2 class="heading" id="context" style="margin: 0">ACME Inc · December 2026</h2>
+            </div>
+          </div>
+          <div class="metrics">
+            <div class="metric">
+              <span>NC Sales &amp; Use Tax</span>
+              <strong id="nc">$850.00</strong>
+            </div>
+            <div class="metric">
+              <span>Wake Food &amp; Beverage</span>
+              <strong id="wake">$10.00</strong>
+            </div>
+            <div class="metric">
+              <span>Total collected tax</span>
+              <strong id="total">$860.00</strong>
+            </div>
+          </div>
+          <div class="returns">
+            <div class="return">
+              <div class="return-top">
+                <div>
+                  <h3>NC Sales &amp; Use Tax</h3>
+                  <small>Form E-500 · Worksheet values</small>
+                </div>
+                <strong id="nct">$850.00</strong>
+              </div>
+              <table><tbody id="ncgross"></tbody></table>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tax category</th>
+                    <th>Receipts</th>
+                    <th>Tax</th>
+                  </tr>
+                </thead>
+                <tbody id="ncrows"></tbody>
+              </table>
+            </div>
+            <div class="return">
+              <div class="return-top">
+                <div>
+                  <h3>Wake Food &amp; Beverage Tax</h3>
+                  <small>Prepared food &amp; beverage return</small>
+                </div>
+                <strong id="wt">$10.00</strong>
+              </div>
+              <table><tbody id="wrows"></tbody></table>
+            </div>
+            <p class="note">
+              Preview follows the existing workbook’s formula assumptions. Check official rules and
+              return fields before filing; adjustments are not included.
+            </p>
+          </div>
+          <div class="bottom">
+            <button class="btn" id="download">Download Excel (.xlsx)</button>
+            <button class="btn primary" id="print">Print preview</button>
+          </div>
+        </div>
+      </section>
+      <section class="card extra" id="references">
+        <h2>References</h2>
+        <div class="reference-group">
+          <h3>Links to file</h3>
+          <div class="reference-grid">
+            <div>
+              <a
+                href="https://eservices.dor.nc.gov/sau/contact.jsp"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                NC DOR — Sales &amp; Use Tax (E-500)
+              </a>
+              <p>File and pay your state sales and use tax return online.</p>
+            </div>
+            <div>
+              <a
+                href="https://services.wake.gov/fileonline/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Wake County — Food &amp; Beverage Tax
+              </a>
+              <p>File and pay your monthly prepared food and beverage tax return.</p>
+            </div>
+          </div>
+        </div>
+        <div class="rule"></div>
+        <div class="reference-group">
+          <h3>Verify tax rates</h3>
+          <div class="reference-grid">
+            <div>
+              <a
+                href="https://www.ncdor.gov/taxes-forms/sales-and-use-tax/sales-and-use-tax-rates/current-sales-and-use-tax-rates"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                NC DOR — County sales tax rates
+              </a>
+              <p>Verify Wake County's combined general sales tax rate (7.25%).</p>
+            </div>
+            <div>
+              <a
+                href="https://www.ncdor.gov/taxes-forms/sales-and-use-tax/taxable-items/food-non-qualifying-food-and-prepaid-meal-plans"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                NC DOR — Qualifying food tax
+              </a>
+              <p>Verify the 2% qualifying food rate and which items qualify.</p>
+            </div>
+            <div>
+              <a
+                href="https://taxhelp.wake.gov/hc/en-us/articles/42592107812500-Prepared-Food-Beverage-Tax"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Wake County — Prepared Food &amp; Beverage Tax
+              </a>
+              <p>
+                Verify the additional 1% tax, filing requirements and marketplace-facilitated sales
+                adjustments.
+              </p>
+            </div>
+          </div>
+        </div>
+        <p class="reference-note">
+          Confirm the applicable rates and requirements for your reporting period before filing.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <strong>Disclaimer:</strong>
+      TaxFill is for illustrative and informational purposes only. Verify all calculations,
+      applicable rates and filing details with a qualified tax preparer before filing. No tax return
+      or payment is submitted.
+    </footer>
+  </body>
+</html>
