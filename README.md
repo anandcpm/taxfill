@@ -2,17 +2,8 @@
 
 TaxFill prepares monthly figures for North Carolina sales and use tax and Wake County prepared food and beverage tax.
 
-Open `index.html` in a browser. The page starts with an illustrative example and the current month. Enter the business name, reporting period, net sales, and the three amounts collected. Review the totals, then print or download the Excel workbook. Reset example restores the four amounts.
+Open [TaxFill on GitHub Pages](https://anandcpm.github.io/taxfill/) or open `index.html` locally.
 
-The calculations and workbook generation run locally. The References section links to filing portals and rate information.
+Enter your business name, reporting month, net sales, and three tax amounts. Review the totals, then print or download an Excel workbook. The References section links to filing portals and tax rates.
 
-## Development
-
-The initial source comes from the final TaxFill HTML mockup. The workbook template is embedded in `app.js`. The example inputs should produce $850 for NC and $10 for Wake County.
-
-Format and check the source with Prettier 3 using the repository settings.
-
-```sh
-npx prettier@3 --write index.html styles.css app.js
-npx prettier@3 --check index.html styles.css app.js
-```
+Calculations and Excel exports run in your browser. GitHub Actions publishes the site on pushes to `main`.
