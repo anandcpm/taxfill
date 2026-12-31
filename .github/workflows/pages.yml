@@ -23,7 +23,9 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
       - name: Prepare static site
-        run: install -D -t _site index.html styles.css app.js
+        run: |
+          install -D -t _site index.html styles.css app.js
+          install -D -t _site/assets assets/*.png
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
